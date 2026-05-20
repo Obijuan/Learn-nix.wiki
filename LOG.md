@@ -51,6 +51,14 @@ Ahí se pueden buscar los que se quieran
 
 Vamos a abrir una shell de nix que tenga git, npm y python3.15. Ejecutamos: `nix-shell -p git npm python315`
 
+Se bajan los paquetes y se instalan. Tarda un poco, y se baja mcuhas cosas la primera vez. Una vez que ya están instalados, si volvemos a ejecutarlo entramos en la shell directamente, muy rápidamente!
+
+Comprobamos los ejecutables:
+
+![](https://github.com/Obijuan/Learn-nix/blob/main/wiki/images/2026-05-20_05-many-cmds.png)  
+
+Se instalan en `/nix/store`. Cada uno comienza por un número identificativo muy largo y feo, seguido del nombre del paquete
+
 
 
 
