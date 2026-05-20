@@ -42,6 +42,11 @@ También se puede ejecutar directamente un comando, sin entrar en la shell: ```n
 
 PERO EL COMANDO `cowsay` NO ESTÁ INSTALADO EN EL SISTEMA!!
 
+## Búsqueda de paquetes
+
+Los paquetes de nix se encuentra en esta URL: https://search.nixos.org/packages  
+Ahí se pueden buscar los que se quieran
+
 
 
 
