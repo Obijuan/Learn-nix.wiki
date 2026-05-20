@@ -87,6 +87,26 @@ note: hard linking is currently saving -4.0 KiB
 2684 store paths deleted, 5.0 GiB freed
 obijuan@JANEL:~$
 ```
+## Shell persistente
 
+Podemos configurar una shell para que siempre tenga los mismos paquetes. Este es el fichero que se comparte con la comunidad, para tener exactamente el mismo entorno!
+
+* **Fichero**: `shell.nix`
+
+```nix
+let
+  nixpkgs = fetchTarball "https://github.com/NixOS/nixpkgs/tarball/nixos-24.05";
+  pkgs = import nixpkgs { config = {}; overlays = []; };
+in
+
+pkgs.mkShellNoCC {
+  packages = with pkgs; [
+    cowsay
+    lolcat
+  ];
+}
+```
+
+## Variables de entorno
 
 
