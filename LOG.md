@@ -14,3 +14,17 @@ Aunque no llegase a servir para el usaurio final, sí que puede ser muy interesa
 
 Comienzo leyendo la documentación oficial: https://nix.dev/tutorials/first-steps/ad-hoc-shell-environments
 
+## cowsay
+
+Empezamos con el ejemplo hola mundo de la documentación. Ya tengo instalado Nix. Lo he instalado con este comando:
+
+```bash
+curl -L https://nixos.org/nix/install | sh
+```
+
+En el terminal actual NO tengo instalado el programa `cowsay`:
+
+![](https://github.com/Obijuan/Learn-nix/blob/main/wiki/images/2026-05-20_01-cowsay.png)  
+
+
+
