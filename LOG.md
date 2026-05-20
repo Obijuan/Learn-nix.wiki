@@ -139,3 +139,31 @@ Lo comprobamos:
 
 ![](https://github.com/Obijuan/Learn-nix/blob/main/wiki/images/2026-05-20_07-shell-vars.png)  
 
+## Comandos de arranque
+
+Los comandos de arranque se ponen en el atributo `shellHook`
+
+```nix
+let
+  nixpkgs = fetchTarball "https://github.com/NixOS/nixpkgs/tarball/nixos-24.05";
+  pkgs = import nixpkgs { config = {}; overlays = []; };
+in
+
+pkgs.mkShellNoCC {
+  packages = with pkgs; [
+    cowsay
+    lolcat
+  ];
+
+    #-- Variable de entorno
+    SALUDO = "Hola nix!!!!";
+
+  #-- Comando a ejecutar al arrancar la shell
+  shellHook = ''
+    echo $SALUDO | cowsay | lolcat
+  '';
+}
+```
+
+![](https://github.com/Obijuan/Learn-nix/blob/main/wiki/images/2026-05-20_08-shell-start-up.png)  
+
