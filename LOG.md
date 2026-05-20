@@ -114,8 +114,28 @@ Con sólo invocar `nix-shell` se nos abre la shell con cowsay y lolcat:
 ![](https://github.com/Obijuan/Learn-nix/blob/main/wiki/images/2026-05-20_06-shell.png)  
 
 
-
-
 ## Variables de entorno
 
+Modificamos el fichero `shell.nix` para incluir la variable de entorno `SALUDO`
+
+```nix
+let
+  nixpkgs = fetchTarball "https://github.com/NixOS/nixpkgs/tarball/nixos-24.05";
+  pkgs = import nixpkgs { config = {}; overlays = []; };
+in
+
+pkgs.mkShellNoCC {
+  packages = with pkgs; [
+    cowsay
+    lolcat
+  ];
+
+    #-- Variable de entorno
+    SALUDO = "Hola nix!!!!";
+}
+```
+
+Lo comprobamos:
+
+![](https://github.com/Obijuan/Learn-nix/blob/main/wiki/images/2026-05-20_07-shell-vars.png)  
 
