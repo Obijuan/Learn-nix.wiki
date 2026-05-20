@@ -12,3 +12,5 @@ Aunque no llegase a servir para el usaurio final, sí que puede ser muy interesa
 
 # Miércoles, 20-Mayo-2026
 
+Comienzo leyendo la documentación oficial: https://nix.dev/tutorials/first-steps/ad-hoc-shell-environments
+
