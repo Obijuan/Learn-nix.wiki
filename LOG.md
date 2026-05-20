@@ -36,5 +36,12 @@ Nos fijamos en el prompt, que HA CAMBIADO: `[nix-shell:~]$`. Nos indica que esta
 
 De la shell de nix salimos con `exit` o pulsando **Ctrl-D**
 
+También se puede ejecutar directamente un comando, sin entrar en la shell: ```nix-shell -p cowsay --run "cowsay Nix"```
+
+![](https://github.com/Obijuan/Learn-nix/blob/main/wiki/images/2026-05-20_04-cowsay.png)  
+
+PERO EL COMANDO `cowsay` NO ESTÁ INSTALADO EN EL SISTEMA!!
+
+
 
 
