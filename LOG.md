@@ -1,0 +1,14 @@
+# Introducción
+
+Para trabajar con las FPGAs libres, o en general con cualquier otro entorno de software, es necesario instalar herramientas de desarrollo. Y esto es algo que no suele ser fácil, porque son herramientas que avanzan muy rápido, y siempre se necesitan sus últimas versiones. Normalmente hay que compilarlas directamente a partir del repositorio
+
+PERO esto es un problema para la gente que no tiene tantos conocimientos técnicos
+
+El entorno [nix](https://nixos.org/learn/) lo veo muy prometedor. Todavía es para desarrolladores, pero puede permitirnos crear backends donde se instalen fácilmente todas las herramientas necesarias
+
+Mi idea es aprender y profundizar en Nix, con evaluarlo para ver cómo puede servir para estos propósitos
+
+Aunque no llegase a servir para el usaurio final, sí que puede ser muy interesante para los estudiantes. Por ejemplo, para trabajar con el riscv, permitiría instalar fácilmente las herramientas de compilación. Cosa que actualmente es complejo, y requiere tiempo y conocimientos
+
+# Miércoles, 20-Mayo-2026
+
