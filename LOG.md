@@ -59,6 +59,10 @@ Comprobamos los ejecutables:
 
 Se instalan en `/nix/store`. Cada uno comienza por un número identificativo muy largo y feo, seguido del nombre del paquete
 
+El comando which también sirve para comprobar la versión de las herramientas instalada
+¡Tenemos node 24.14 instalado! En un plis!!!. Es más... podemos tener instalados TODOS los nodes que queramos!!!
+
+
 
 
 
