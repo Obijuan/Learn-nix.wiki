@@ -91,6 +91,8 @@ obijuan@JANEL:~$
 
 Podemos configurar una shell para que siempre tenga los mismos paquetes. Este es el fichero que se comparte con la comunidad, para tener exactamente el mismo entorno!
 
+Creamos el fichero `shell.nix`, que es el que automáticamente abre nix por defecto
+
 * **Fichero**: `shell.nix`
 
 ```nix
@@ -106,6 +108,13 @@ pkgs.mkShellNoCC {
   ];
 }
 ```
+
+Con sólo invocar `nix-shell` se nos abre la shell con cowsay y lolcat:
+
+![](https://github.com/Obijuan/Learn-nix/blob/main/wiki/images/2026-05-20_06-shell.png)  
+
+
+
 
 ## Variables de entorno
 
