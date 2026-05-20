@@ -34,5 +34,7 @@ Nos fijamos en el prompt, que HA CAMBIADO: `[nix-shell:~]$`. Nos indica que esta
 
 ![](https://github.com/Obijuan/Learn-nix/blob/main/wiki/images/2026-05-20_03-cowsay.png)  
 
+De la shell de nix salimos con `exit` o pulsando **Ctrl-D**
+
 
 
