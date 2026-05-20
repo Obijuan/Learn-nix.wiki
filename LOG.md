@@ -26,5 +26,13 @@ En el terminal actual NO tengo instalado el programa `cowsay`:
 
 ![](https://github.com/Obijuan/Learn-nix/blob/main/wiki/images/2026-05-20_01-cowsay.png)  
 
+Vamos a abrir un **terminal** en el que esté instalada la herramienta `cowsay`. PERO solo en ese terminal, NO EN EL SISTEMA. Ejecutamos este comando: `nix-shell -p cowsay`
+
+![](https://github.com/Obijuan/Learn-nix/blob/main/wiki/images/2026-05-20_02-cowsay.png)  
+
+Nos fijamos en el prompt, que HA CAMBIADO: `[nix-shell:~]$`. Nos indica que estamos en la **shell de nix**. Ahora si ejecutamos el programa `cowsay` sí lo podemos ver!
+
+![](https://github.com/Obijuan/Learn-nix/blob/main/wiki/images/2026-05-20_03-cowsay.png)  
+
 
 
