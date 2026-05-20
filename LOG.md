@@ -47,6 +47,10 @@ PERO EL COMANDO `cowsay` NO ESTÁ INSTALADO EN EL SISTEMA!!
 Los paquetes de nix se encuentra en esta URL: https://search.nixos.org/packages  
 Ahí se pueden buscar los que se quieran
 
+## Probando multiples paquetes
+
+Vamos a abrir una shell de nix que tenga git, npm y python3.15. Ejecutamos: `nix-shell -p git npm python315`
+
 
 
 
