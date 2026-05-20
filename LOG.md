@@ -165,5 +165,7 @@ pkgs.mkShellNoCC {
 }
 ```
 
+Al arrancar el entorno, automáticamente se ejecuta el comando, y vemos la vaca
+
 ![](https://github.com/Obijuan/Learn-nix/blob/main/wiki/images/2026-05-20_08-shell-start-up.png)  
 
