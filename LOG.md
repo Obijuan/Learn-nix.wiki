@@ -62,7 +62,31 @@ Se instalan en `/nix/store`. Cada uno comienza por un número identificativo muy
 El comando which también sirve para comprobar la versión de las herramientas instalada
 ¡Tenemos node 24.14 instalado! En un plis!!!. Es más... podemos tener instalados TODOS los nodes que queramos!!!
 
+## Limpiando la tienda
 
+Los paquetes que se han instalado al vuelo, es posible que ya no se necesiten más. Lo limpiamos con este comando: `nix-collect-garbage`
+
+Al ejecutarlo se muestra algo como esto:
+
+```bash
+obijuan@JANEL:~$ nix-collect-garbage
+finding garbage collector roots...
+removing stale temporary roots file "/nix/var/nix/temproots/190158"
+removing stale temporary roots file "/nix/var/nix/temproots/176928"
+removing stale temporary roots file "/nix/var/nix/temproots/190733"
+removing stale temporary roots file "/nix/var/nix/temproots/189389"
+removing stale temporary roots file "/nix/var/nix/temproots/181582"
+removing stale temporary roots file "/nix/var/nix/temproots/190981"
+removing stale temporary roots file "/nix/var/nix/temproots/190067"
+[...]
+deleting '/nix/store/h9lc1dpi14z7is86ffhl3ld569138595-audit-tmpdir.sh'
+deleting '/nix/store/j2zlvksmwzs79zvsqmz45jn39zsyr31f-bash52-002.drv'
+deleting '/nix/store/mvm43wj7141pxvhnpxpljgic4c24gf6i-musl.patch.drv'
+deleting unused links...
+note: hard linking is currently saving -4.0 KiB
+2684 store paths deleted, 5.0 GiB freed
+obijuan@JANEL:~$
+```
 
 
 
