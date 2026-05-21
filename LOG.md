@@ -673,6 +673,25 @@ nix-repl> builtins
 nix-repl> 
 ```
 
+Por ejemplo, vamos a ver la función `builtins.toString`
+
+```nix
+nix-repl> builtins.toString
+«primop toString»
+
+nix-repl>
+```
+
+Devuelve una función de tipo `primop` (primitive operations)
+
+La probamos añadiendo un valor a su derecha:
+
+```nix
+nix-repl> builtins.toString 2
+"2"
+
+nix-repl>
+```
 
 
 # TODO
