@@ -467,7 +467,14 @@ Este directorio existe en nuestro sistema:
 
 ![](https://github.com/Obijuan/Learn-nix/blob/main/wiki/images/2026-05-21_01-nixpkgs.png)  
 
+Podemos acceder a subidirectorios dentro del fácilmente:
 
+```nix
+nix-repl> <nixpkgs/lib>
+/nix/store/xpwar73qvvqhq21a50r0j7lix76k8yf3-nixpkgs/nixpkgs/lib
+
+nix-repl>
+```
 
 # TODO
 
