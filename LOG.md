@@ -807,6 +807,43 @@ in
 
 Devuelve el valor `"HOLA"`
 
+## Path reales y nix
+
+Sabemos que podemos crear cualquier "path", exista o no en el sitema
+
+```nix
+nix-repl> ./mi_path/que/no/existe
+/home/obijuan/test/mi_path/que/no/existe
+
+nix-repl>
+```
+
+Sin embargo, cuando usamos una **interpolación de cadenas** que incluyen un path, sí se lee el path real, y se produce un error en caso de que NO exista
+
+```nix
+nix-repl> "${./mi_path/que/no/existe}"
+error: path '/home/obijuan/test/mi_path/que/no/existe' does not exist
+
+nix-repl>
+```
+
+Probamos ahora con el fichero `hola.nix` que sí existe (lo hemos creado antes)
+
+```bash
+obijuan@JANEL:~/test$ cat hola.nix 
+hola
+obijuan@JANEL:~/test$ nix repl 
+Nix 2.34.7
+Type :? for help.
+nix-repl> "${./hola.nix}"
+"/nix/store/s5dml9977m3v77r0w4d7q0bbb8kb5l57-hola.nix"
+
+nix-repl>
+```
+
+Esto crea un fichero real en `/nix/store`. El fichero hola.mix se ha copiado en `/nix/store` y se añade el prefijo de su hash, que se crea a partir del contenido. Esto permite garantizar su integridad: sólo se trabaja con los ficheros conocidos y no manipulados
+
+
 
 # TODO
 
