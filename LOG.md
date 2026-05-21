@@ -402,6 +402,44 @@ Podemos definir cadenas multilínea utilizando las dobles comillas ''
 
 Devuelve la cadena: `"cmd1\ncmd2\n"`. Lo interesante es que SE HA QUITADO EL INDENTADO
 
+## Rutas (paths)
+
+Los nombres de las rutas no se tratan como cadenas directamente. Podemos definir una ruta absoluta empezando con `/`
+
+```nix
+nix-repl> /hola/dir1/dir2
+/hola/dir1/dir2
+
+nix-repl>
+```
+
+Hemos usado la ruta `/hola/dir1/dir2`. NO TIENE PORQUÉ EXISTIR!!!
+
+Si usamos la notación `./` obtenemos la ruta completa referida a nuestro directorio actual
+
+```bash
+obijuan@JANEL:~/test$ nix repl 
+Nix 2.34.7
+Type :? for help.
+nix-repl> ./hola
+/home/obijuan/test/hola
+
+nix-repl>
+```
+
+Es decir, que la ruta `./hola` se evalúa a `/home/obijuan/test/hola` (El directorio /home/obijuan/test es en el que estoy trabajando)
+
+Para obtener el directorio actual usamos `./.`
+
+```bash
+nix-repl> ./.
+/home/obijuan/test
+
+nix-repl>
+```
+
+
+
 # TODO
 
 * https://blog.adrianistan.eu/primeros-pasos-nix-linux-funcional/
