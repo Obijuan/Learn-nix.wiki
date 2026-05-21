@@ -543,6 +543,137 @@ in
 
 Devuelve `1`. El objeto v no tiene definido el atributo `b` por lo que se crea uno con el valor 0
 
+## Operaciones primitivas
+
+Las operaciones primitivas están incorporadas en nix, y se utilizan a partir del objeto `builtins`. No es más que un diccionario cuyos atributos son funciones. Lo podemos ver con el intérprete:
+
+```nix
+nix-repl> builtins
+{
+  abort = «primop abort»;
+  add = «primop add»;
+  addDrvOutputDependencies = «primop addDrvOutputDependencies»;
+  addErrorContext = «primop addErrorContext»;
+  all = «primop all»;
+  any = «primop any»;
+  appendContext = «primop appendContext»;
+  attrNames = «primop attrNames»;
+  attrValues = «primop attrValues»;
+  baseNameOf = «primop baseNameOf»;
+  bitAnd = «primop bitAnd»;
+  bitOr = «primop bitOr»;
+  bitXor = «primop bitXor»;
+  break = «primop break»;
+  builtins = «repeated»;
+  catAttrs = «primop catAttrs»;
+  ceil = «primop ceil»;
+  compareVersions = «primop compareVersions»;
+  concatLists = «primop concatLists»;
+  concatMap = «primop concatMap»;
+  concatStringsSep = «primop concatStringsSep»;
+  convertHash = «primop convertHash»;
+  currentSystem = "x86_64-linux";
+  currentTime = 1779349704;
+  deepSeq = «primop deepSeq»;
+  derivation = «lambda @ «nix-internal»/derivation-internal.nix:30:1»;
+  derivationStrict = «primop derivationStrict»;
+  dirOf = «primop dirOf»;
+  div = «primop div»;
+  elem = «primop elem»;
+  elemAt = «primop elemAt»;
+  false = false;
+  fetchGit = «primop fetchGit»;
+  fetchMercurial = «primop fetchMercurial»;
+  fetchTarball = «primop fetchTarball»;
+  fetchTree = «primop fetchTree»;
+  fetchurl = «primop fetchurl»;
+  filter = «primop filter»;
+  filterSource = «primop filterSource»;
+  findFile = «primop findFile»;
+  flakeRefToString = «primop flakeRefToString»;
+  floor = «primop floor»;
+  foldl' = «primop foldl'»;
+  fromJSON = «primop fromJSON»;
+  fromTOML = «primop fromTOML»;
+  functionArgs = «primop functionArgs»;
+  genList = «primop genList»;
+  genericClosure = «primop genericClosure»;
+  getAttr = «primop getAttr»;
+  getContext = «primop getContext»;
+  getEnv = «primop getEnv»;
+  getFlake = «primop getFlake»;
+  groupBy = «primop groupBy»;
+  hasAttr = «primop hasAttr»;
+  hasContext = «primop hasContext»;
+  hashFile = «primop hashFile»;
+  hashString = «primop hashString»;
+  head = «primop head»;
+  import = «primop import»;
+  intersectAttrs = «primop intersectAttrs»;
+  isAttrs = «primop isAttrs»;
+  isBool = «primop isBool»;
+  isFloat = «primop isFloat»;
+  isFunction = «primop isFunction»;
+  isInt = «primop isInt»;
+  isList = «primop isList»;
+  isNull = «primop isNull»;
+  isPath = «primop isPath»;
+  isString = «primop isString»;
+  langVersion = 6;
+  length = «primop length»;
+  lessThan = «primop lessThan»;
+  listToAttrs = «primop listToAttrs»;
+  map = «primop map»;
+  mapAttrs = «primop mapAttrs»;
+  match = «primop match»;
+  mul = «primop mul»;
+  nixPath = [ ... ];
+  nixVersion = "2.34.7";
+  null = null;
+  parseDrvName = «primop parseDrvName»;
+  parseFlakeRef = «primop parseFlakeRef»;
+  partition = «primop partition»;
+  path = «primop path»;
+  pathExists = «primop pathExists»;
+  placeholder = «primop placeholder»;
+  readDir = «primop readDir»;
+  readFile = «primop readFile»;
+  readFileType = «primop readFileType»;
+  removeAttrs = «primop removeAttrs»;
+  replaceStrings = «primop replaceStrings»;
+  scopedImport = «primop scopedImport»;
+  seq = «primop seq»;
+  sort = «primop sort»;
+  split = «primop split»;
+  splitVersion = «primop splitVersion»;
+  storeDir = "/nix/store";
+  storePath = «primop storePath»;
+  stringLength = «primop stringLength»;
+  sub = «primop sub»;
+  substring = «primop substring»;
+  tail = «primop tail»;
+  throw = «primop throw»;
+  toFile = «primop toFile»;
+  toJSON = «primop toJSON»;
+  toPath = «primop toPath»;
+  toString = «primop toString»;
+  toXML = «primop toXML»;
+  trace = «primop trace»;
+  traceVerbose = «primop traceVerbose»;
+  true = true;
+  tryEval = «primop tryEval»;
+  typeOf = «primop typeOf»;
+  unsafeDiscardOutputDependency = «primop unsafeDiscardOutputDependency»;
+  unsafeDiscardStringContext = «primop unsafeDiscardStringContext»;
+  unsafeGetAttrPos = «primop unsafeGetAttrPos»;
+  warn = «primop warn»;
+  zipAttrsWith = «primop zipAttrsWith»;
+}
+
+nix-repl> 
+```
+
+
 
 # TODO
 
