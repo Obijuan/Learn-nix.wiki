@@ -1133,9 +1133,110 @@ Probando...
 
 ## Ejemplo: paquete icat
 
+Vamos a crear un paquete para la herramienta icat, que se encuentra en github: https://github.com/atextor/icat
 
+Seleccionamos la última versión (el último commit) que tiene un sha de: 1vv6w8nqmjbladmimmiyq98szw2ihdi46b0bzlwjwj5rgbcps7qq. Este código se ha obtenido directamente del identificador del commit
 
+De esa versión tenemos que localizar el fichero .zip a bajar, cuya URL es: https://github.com/atextor/icat/archive/826325a1daaba3a7c7c20609f046112f7cc8e37b.zip
+
+Necesitamos conocer su hash. Para ello utilizamos el comando `nix-prefetch-url`:
+
+```bash
 nix-prefetch-url --unpack https://github.com/atextor/icat/archive/826325a1daaba3a7c7c20609f046112f7cc8e37b.zip --type sha256
+```
+
+Este es el resultado:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-nix/wiki/08-icat$ nix-prefetch-url --unpack https://github.com/atextor/icat/archive/826325a1daaba3a7c7c20609f046112f7cc8e37b.zip --type sha256
+path is '/nix/store/ms0cdz5l2ji4y07zzca2f43d451lkmz7-826325a1daaba3a7c7c20609f046112f7cc8e37b.zip'
+1vv6w8nqmjbladmimmiyq98szw2ihdi46b0bzlwjwj5rgbcps7qq
+obijuan@JANEL:~/Develop/Learn-nix/wiki/08-icat$ 
+```
+Con ello ya podemos crear el fichero `icat.nix`:
+
+```nix
+{
+  stdenv,
+  fetchFromGitHub,
+  pkg-config,
+  imlib2,
+  libx11
+}:
+
+stdenv.mkDerivation {
+  pname = "icat";
+  version = "v0.5";
+
+  src = fetchFromGitHub {
+    owner = "atextor";
+    repo = "icat";
+    rev = "826325a1daaba3a7c7c20609f046112f7cc8e37b";
+    sha256 = "1vv6w8nqmjbladmimmiyq98szw2ihdi46b0bzlwjwj5rgbcps7qq";
+  };
+
+  buildInputs = [ pkg-config imlib2 libx11 ];
+
+  #-- No tiene make install. La fase instalacion la implementamos
+  #-- a pelo, copiando el ejecutable en el directorio de salida
+  installPhase = ''
+    mkdir -p $out/bin
+    cp icat $out/bin
+  '';
+}
+```
+
+Se va generando poco a poco. A medida que aparecen errores en la compilación porque faltan dependencias, se añaden. Como esta herramienta NO tiene un `make install`, es necesario incluir instrucciones de instalación con `installPhase`. Simplemente se copia el ejecutable `icat` en el directorio de salida
+
+Creamos este fichero `default.nix`:
+
+```nix
+# default.nix
+let
+  pkgs = import <nixpkgs> {};
+in
+{
+  hello = pkgs.callPackage ./hello.nix { };
+  icat = pkgs.callPackage ./icat.nix { };
+}
+```
+
+Ahora construimos el atributo `icat`: `nix-build -A icat`
+Al finalizar sale esto:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-nix/wiki/08-icat$ nix-build -A icat
+[...]
+/nix/store/08npn00i7n1j5rw7yqm60rxsw578sv6v-icat-v0.5
+obijuan@JANEL:~/Develop/Learn-nix/wiki/08-icat$ 
+```
+
+Este es el fichero `nix-shell.nix`:
+
+```nix
+let
+    pkgs = import <nixpkgs> {};
+
+    #-- Construir el icat
+    icat = pkgs.callPackage ./icat.nix { };
+in
+    #-- Abrir una shell
+    pkgs.mkShellNoCC {
+
+        #-- Paquetes a utilizar dentro de la shell
+        packages = [ icat ];
+
+        #-- Comandos a ejecutar al arrancar la shell
+        shellHook = ''
+           echo "Probando..."
+           icat sample.png
+        '';
+    }
+```
+
+Lo ejecutamos para probarlo:
+
+
 
 
 
