@@ -693,6 +693,18 @@ nix-repl> builtins.toString 2
 nix-repl>
 ```
 
+## Import
+
+Se trata de una función **primitiva**, PERO es accesible globalmente. No está en `builtins`
+
+```nix
+nix-repl> import
+«primop import»
+
+nix-repl>
+```
+
+
 
 # TODO
 
