@@ -249,6 +249,34 @@ nix-repl> { a=1; b=2; }
 nix-repl>
 ```
 
+## La instruccion let...in
+
+La instrucción `let` permite crear una variable con un nombre al que se le asigna un valor. PERO las variables NO son globales. Sólo existen dentro de un ámbito, definido por una expresión
+
+Partimos de la expresión `n + 1`. Si la introducimos se produce un error, porque el sistema no conoce la variable `n`
+
+```bash
+nix-repl> n + 1
+error: undefined variable 'n'
+       at «string»:1:1:
+            1| n + 1
+             | ^
+
+nix-repl>
+```
+
+La instruccion `let` nos permite asignar un valor a `n` para usar en el ámbito dentro de `in`. Y sólo en ese ámbito
+
+```bash
+nix-repl> let n=1; in n+1
+2
+
+nix-repl>
+```
+
+Lo que se evalúa es `n+1`, cuando `n=1`, lo que devuelve el valor 2
+Las estructuras let...in se suelen escribir en vertical, para diferencias las dos partes: la asignación de variables y la expresión que se evalúa usando esas variables
+
 
 
 
