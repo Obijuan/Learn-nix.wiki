@@ -1236,7 +1236,7 @@ in
 
 Lo ejecutamos para probarlo:
 
-
+![](https://github.com/Obijuan/Learn-nix/blob/main/wiki/images/2026-05-21_02-icat.png)  
 
 
 
