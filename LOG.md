@@ -450,6 +450,23 @@ nix-repl> ../.
 nix-repl>
 ```
 
+## Rutas de búsqueda
+
+Los paquetes Nix se buscan en la ruta especificada por `<nixpkgs>`, donde `nixpkgs` es una palabra reservada
+
+```nix
+nix-repl> <nixpkgs>
+/nix/store/xpwar73qvvqhq21a50r0j7lix76k8yf3-nixpkgs/nixpkgs
+
+nix-repl>
+```
+
+Ese es el **path real** en nuestro sistema donde están definidos todos los paquetes de nix. Este repositorio se lo ha bajado de https://github.com/nixos/nixpkgs
+
+Este directorio existe en nuestro sistema:
+
+![](https://github.com/Obijuan/Learn-nix/blob/main/wiki/images/2026-05-21_01-nixpkgs.png)  
+
 
 
 # TODO
