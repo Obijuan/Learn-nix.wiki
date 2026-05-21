@@ -1278,6 +1278,8 @@ echo "Hello, world!"
 obijuan@JANEL:~/Develop/Learn-nix/wiki/09-bash-script$ 
 ```
 
+Me he quedado por esta parte del tutorial: https://nix.dev/tutorials/working-with-local-files
+
 # TODO
 
 * https://blog.adrianistan.eu/primeros-pasos-nix-linux-funcional/
