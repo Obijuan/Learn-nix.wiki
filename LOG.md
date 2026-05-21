@@ -520,7 +520,16 @@ in
   (inc 2)
 ```
 
+Definimos una función cuyo parámetro de entrada es un diccionario que tiene los atributos a y b que son números. La función lo que hace es sumar el atributo `a` al `b`. Para poder utilizarla hay que definir también un valor, y luego aplicamos la función a ese valor
 
+```nix
+let 
+  f = {a, b}: a + b;
+  v = {a=1; b=2;};
+in
+  f v
+```
+Devuelve el valor `3`
 
 
 # TODO
