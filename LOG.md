@@ -389,6 +389,19 @@ in
 ```
 Genera la cadena `"**"`
 
+## Cadenas indentadas
+
+Podemos definir cadenas multilínea utilizando las dobles comillas ''
+
+```nix
+''
+  cmd1
+  cmd2
+''
+```
+
+Devuelve la cadena: `"cmd1\ncmd2\n"`. Lo interesante es que SE HA QUITADO EL INDENTADO
+
 # TODO
 
 * https://blog.adrianistan.eu/primeros-pasos-nix-linux-funcional/
