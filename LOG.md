@@ -323,7 +323,34 @@ in
 ```
 La expresión a evaluar es `ficha.name`, que devuelve `"hola"`
 
+En este ejemplo devolvemos una lista con todos los atributos del diccionario
 
+```nix
+let 
+  ficha = {
+    a = 1;
+    b = 2;
+    c = 3;
+  };
+in
+ [ ficha.a ficha.b ficha.c ]
+```
+Se evalúa `[ficha.a ficha.b ficha.c]` que devuelve el valor `[1 2 3]`
+
+Para no tener que estar poniendo todo el rato el prefijo `ficha`, podemos utilizar `with ficha;`. Es equivalente:
+
+```nix
+let
+  ficha = {
+    a = 1;
+    b = 2;
+    c = 3;
+  };
+in
+  with ficha; [a b c]
+```
+
+El resultado es el mismo: `[1 2 3]`
 
 # TODO
 
