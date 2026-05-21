@@ -491,6 +491,38 @@ nix-repl>
 
 Devuelve **una función**. Son anónimas (lambda)
 
+A la función le asignamos un nombre mediante `let`, que sólo se puede usar en una expresión
+
+```nix
+let
+  inc = x: x + 1;
+in
+  inc
+```
+Hemos llamada `inc`  a la función, que se devuelve. El resultado es el mismo que el ejemplo anterior
+
+Para aplicar la función a su argumento simplemente colocamos el valor a la derecha
+
+```nix
+let
+  inc = x: x + 1;
+in
+  inc 2
+```
+Lo que devuelve el valor `3`. La llamada a la función es `inc 2`
+
+Para evitar ambiguedades muchas veces se evalúa la función poniéndola entre paréntesis: `(inc 2)`. El resultado es exactamente el mismo
+
+```nix
+let
+  inc = x: x + 1;
+in
+  (inc 2)
+```
+
+
+
+
 # TODO
 
 * https://blog.adrianistan.eu/primeros-pasos-nix-linux-funcional/
