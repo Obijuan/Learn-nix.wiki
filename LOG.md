@@ -531,6 +531,18 @@ in
 ```
 Devuelve el valor `3`
 
+Se pueden introducir valores por defecto con el operador `?`
+
+```nix
+let 
+  f = {a, b ? 0}: a + b;
+  v = {a=1;};
+in
+  f v
+```
+
+Devuelve `1`. El objeto v no tiene definido el atributo `b` por lo que se crea uno con el valor 0
+
 
 # TODO
 
