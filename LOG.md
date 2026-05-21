@@ -476,6 +476,21 @@ nix-repl> <nixpkgs/lib>
 nix-repl>
 ```
 
+## Funciones
+
+Las funciones níx **solo tienen 1 argumento**, pero podemos utilizar argumentos simples, listas, diccionarios... o incluso otra función
+
+Definimos la función más sencilla: una de incremento
+
+```nix
+nix-repl> x: x + 1
+«lambda @ «string»:1:1»
+
+nix-repl>
+```
+
+Devuelve **una función**. Son anónimas (lambda)
+
 # TODO
 
 * https://blog.adrianistan.eu/primeros-pasos-nix-linux-funcional/
