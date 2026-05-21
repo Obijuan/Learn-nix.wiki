@@ -796,7 +796,16 @@ zipLists = «lambda zipListsWith @ /nix/store/xpwar73qvvqhq21a50r0j7lix76k8yf3-n
 nix-repl>
 ```
 
+Las funciones de la librería están jerarquizadas. Hay categorías para acceder a ellas. Una categoría es `strings` que contiene el diccionario con todas las funciones relacionadas con cadenas, como por ejmplo `toUpper` que pasa a mayúsculas
 
+```nix
+let
+  pkgs = import <nixpkgs> {};
+in
+  pkgs.lib.strings.toUpper "hola"
+```
+
+Devuelve el valor `"HOLA"`
 
 
 # TODO
