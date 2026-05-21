@@ -1103,6 +1103,36 @@ Hello, world!
 
 El paquete hello está accesible desde la shell porque está metido en el path. Físicamente se encuentra en el fichero correspondiente en `nix/store`, dentro de `bin`
 
+## Paquete python hola
+
+Repito lo mismo pero con un ejemplo hola mundo en python, que se encuentra en el fichero `hola.py`
+
+El paquete para construir el ejecutable está en `hola.nix`:
+
+```nix
+{ pkgs ? import <nixpkgs> {} }:
+
+#-- Crear ejecutable llamado hola, a partir de ./hola.py
+pkgs.writers.writePython3Bin "hola" {} (builtins.readFile ./hola.py)
+```
+En este caso está hecho como una **función** que recibe como parámetros pkgs, y en caso de no proporcionárselo utiliza por defecto el de siempre. Esta es la forma típica de hacerlo
+
+La función devuelve una **derivación** que se genera construyendo el ejecutable `hola` a partir del fichero principal `hola.py`
+
+Y de manera mágica ya está!!!
+
+```bash
+obijuan@JANEL:~/Develop/Learn-nix/wiki/07-hola-python$ nix-shell 
+Probando...
+
+[nix-shell:~/Develop/Learn-nix/wiki/07-hola-python]$ hola
+¡Hola mundo desde un paquete nativo de Nix!
+
+[nix-shell:~/Develop/Learn-nix/wiki/07-hola-python]$ 
+```
+
+
+
 
 # TODO
 
