@@ -352,6 +352,21 @@ in
 
 El resultado es el mismo: `[1 2 3]`
 
+La instrucción `inherit x`, define la expresión `x=x`. Crea una nueva variable x inicializada al valor x de la variable exterior
+
+```nix
+let
+  x = 1;
+  y = 2;
+in
+{
+  inherit x y;
+}
+```
+
+Al evaluar `{inherit x y}` se crea un nuevo diccionario con los atributos x, y, que valen lo mismo que las variables x,y: `{x=1, y=2}`
+
+
 # TODO
 
 * https://blog.adrianistan.eu/primeros-pasos-nix-linux-funcional/
