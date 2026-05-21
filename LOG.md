@@ -169,3 +169,10 @@ Al arrancar el entorno, automáticamente se ejecuta el comando, y vemos la vaca
 
 ![](https://github.com/Obijuan/Learn-nix/blob/main/wiki/images/2026-05-20_08-shell-start-up.png)  
 
+# Jueves, 21-Mayo-2026
+
+# TODO
+
+* https://blog.adrianistan.eu/primeros-pasos-nix-linux-funcional/
+
+
