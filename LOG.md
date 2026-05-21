@@ -277,6 +277,51 @@ nix-repl>
 Lo que se evalúa es `n+1`, cuando `n=1`, lo que devuelve el valor 2
 Las estructuras let...in se suelen escribir en vertical, para diferencias las dos partes: la asignación de variables y la expresión que se evalúa usando esas variables
 
+Dentro del bloque `let...in` se pueden meter todas las asignaciones que se quiera:
+
+```nix
+let
+  n=1;
+  m=2;
+in
+  n + m
+```
+
+Si lo metemos en el intérprete devolverá el valor 3
+
+Las asignaciones también pueden ser a diccionarios. Esto permite dar nombres a los diccionarios:
+
+```nix
+let 
+  ficha = {
+    name = "hola";
+    id = 1;
+  };
+in
+  ficha
+```
+
+La expresión que estamos evaluando aquí es `ficha`. Si lo metemos en el intérprete devolverá el valor:
+
+```nix
+{
+  id = 1;
+  name = "hola";
+}
+```
+
+Una vez definido este diccionario ficha podemos acceder a sus atributos `name` e `id` utilizando ficha.name y ficha.id respectivamente
+
+```nix
+let 
+  ficha = {
+    name = "hola";
+    id = 1;
+  };
+in 
+  ficha.name
+```
+La expresión a evaluar es `ficha.name`, que devuelve `"hola"`
 
 
 
