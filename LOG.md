@@ -986,6 +986,9 @@ copying path '/nix/store/wsw4683vdq840nk7v60cgxx1mh7b4vzb-cowsay-3.8.4' from 'ht
 
 Ahí es donde se ve que es una derivación. Se han generado un montón de cosas para ejecutar `cowsay` desde la shell!!!
 
+## Recapitulando
+
+Con esto me hago una idea del lenguaje nix... más o menos lo entiendo, aunque todavía hay muchas cosas que se me escapan. Voy a pasar a la siguiente parte del tutorial, para trabajar con ejemplos reales: https://nix.dev/tutorials/packaging-existing-software
 
 # TODO
 
