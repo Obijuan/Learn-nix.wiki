@@ -872,7 +872,7 @@ Aparece el fichero real `"/nix/store/wsw4683vdq840nk7v60cgxx1mh7b4vzb-cowsay-3.8
 
 ## Probando la shell
 
-Para usar la shell primero hay que crearla, eso se hace llamando a la derivación "mkShellNoCC"
+Para usar la shell primero hay que crearla, eso se hace llamando a la derivación "mkShellNoCC". Como parámetro se le pasan los paquetes a meter en la shell (que son otras derivaciones) y el comando a ejecutar
 
 ```nix
 let
@@ -880,8 +880,17 @@ let
 in
   pkgs.mkShellNoCC {
     packages = [ pkgs.cowsay ];
+    shellHook = ''
+      cowsay hola...
+    '';
   }
 ```
+
+Si lo ejecutamos desde `nix repl` nos devuelve la derivación direactamente:
+
+`«derivation /nix/store/9cg3aafxl75bm3lbqssgv049acdnzyms-nix-shell.drv»
+`
+
 
 # TODO
 
