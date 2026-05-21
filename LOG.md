@@ -722,6 +722,81 @@ nix-repl> import ./test.nix
 nix-repl>
 ```
 
+## pkgs.lib
+
+No sólo están las funciones primitivas definidas en `builtins` (que están programadas en C++). Hay más funciones, creadas en el lenguaje nix, que están accesibles desde `pkgs.lib`
+
+Ya sabemos lo que hace `import` y también conocemos `<nixpkgs>`. Cuando llamamos a la función `import` pasándole como argumento `<nixpkgs>` se abre el fichero `default.nix` de ese directorio, se evalúa y se devuelve el resultado, que no es más que otra función:
+
+```nix
+nix-repl> import <nixpkgs>
+«lambda @ /nix/store/xpwar73qvvqhq21a50r0j7lix76k8yf3-nixpkgs/nixpkgs/pkgs/top-level/impure.nix:12:1»
+
+nix-repl> 
+```
+
+Esa función es la que da acceso al objeto raiz de nixpkgs que llamamos `pkgs`. Hay que pasarle un diccionario como parámetro (aunque de momento vacío)
+
+Esto nos devuelve el objeto `pkgs` QUE ES ENORME!! NO EJECUTAR!!!
+
+```nix
+let 
+  pkgs = import <nixpkgs> {};
+in
+  pkgs
+```
+
+Esto define `pkgs` que es un **diccionario** que contiene acceso TODOS los paquetes nix, así como a más cosas, entre ellas funciones auxiliares. Vamos a probarlo con el paquete `cowsay`
+
+```bash
+let 
+  pkgs = import <nixpkgs> {};
+in
+  pkgs.cowsay
+```
+
+Si lo probamos obtenemos esto:
+
+```bash
+nix-repl> let 
+        >   pkgs = import <nixpkgs> {};
+        > in
+        >   pkgs.cowsay
+«derivation /nix/store/nnib1c8slv77i6l515h5mqak7s6lzknz-cowsay-3.8.4.drv»
+
+nix-repl>
+```
+
+```nix
+let 
+  pkgs = import <nixpkgs> {};
+in
+  pkgs.lib
+```
+
+Esto nos devuelve el diccionario con TODAS las funciones accesibles:
+
+```nix
+nix-repl> let 
+        >   pkgs = import <nixpkgs> {};
+        > in
+        >   pkgs.lib
+{
+  add = «primop add»;
+  addContextFrom = «lambda addContextFrom @ /nix/store/xpwar73qvvqhq21a50r0j7lix76k8yf3-nixpkgs/nixpkgs/lib/strings.nix:1690:20»;
+  addDrvOutputDependencies = «primop addDrvOutputDependencies»;
+  addErrorContext = «primop addErrorContext»;
+  addMetaAttrs = «lambda addMetaAttrs @ /nix/store/xpwar73qvvqhq21a50r0j7lix76k8yf3-nixpkgs/nixpkgs/lib/meta.nix:58:5»;
+  all = «primop all»;
+[...]
+zipLists = «lambda zipListsWith @ /nix/store/xpwar73qvvqhq21a50r0j7lix76k8yf3-nixpkgs/nixpkgs/lib/lists.nix:1060:8»;
+  zipListsWith = «lambda zipListsWith @ /nix/store/xpwar73qvvqhq21a50r0j7lix76k8yf3-nixpkgs/nixpkgs/lib/lists.nix:1060:5»;
+}
+
+nix-repl>
+```
+
+
 
 
 # TODO
