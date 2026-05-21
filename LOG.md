@@ -379,6 +379,16 @@ in
 
 Esto devuelve el valor `"Hola obijuan"`
 
+El operador `+` dentro de `${}` nos permite concatenas cadenas:
+
+```nix
+let 
+  a="*";
+in
+  "${a+a}"
+```
+Genera la cadena `"**"`
+
 # TODO
 
 * https://blog.adrianistan.eu/primeros-pasos-nix-linux-funcional/
