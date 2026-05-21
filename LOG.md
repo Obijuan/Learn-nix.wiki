@@ -843,7 +843,45 @@ nix-repl>
 
 Esto crea un fichero real en `/nix/store`. El fichero hola.mix se ha copiado en `/nix/store` y se añade el prefijo de su hash, que se crea a partir del contenido. Esto permite garantizar su integridad: sólo se trabaja con los ficheros conocidos y no manipulados
 
+## Derivaciones
 
+Las derivaciones son objetos especiales, que se encargan de **construir** ficheros. Todavía no tengo claro el concepto. Pero por ejemplo, los paquetes son **derivaciones** porque generan que aparezcan ciertos ficheros ejecutables
+
+```nix
+let
+  pkgs = import <nixpkgs> {};
+in pkgs.cowsay
+```
+
+Al probarlo obtenemos esto:
+
+```
+«derivation /nix/store/nnib1c8slv77i6l515h5mqak7s6lzknz-cowsay-3.8.4.drv»
+```
+
+Si lo metemos en una **interpolación de cadenas**, se genera el objeto real a construir
+
+```nix
+let
+  pkgs = import <nixpkgs> {};
+in "${pkgs.cowsay}"
+```
+
+Aparece el fichero real `"/nix/store/wsw4683vdq840nk7v60cgxx1mh7b4vzb-cowsay-3.8.4"`
+
+
+## Probando la shell
+
+Para usar la shell primero hay que crearla, eso se hace llamando a la derivación "mkShellNoCC"
+
+```nix
+let
+  pkgs = import <nixpkgs> {};
+in
+  pkgs.mkShellNoCC {
+    packages = [ pkgs.cowsay ];
+  }
+```
 
 # TODO
 
