@@ -990,6 +990,10 @@ Ahí es donde se ve que es una derivación. Se han generado un montón de cosas 
 
 Con esto me hago una idea del lenguaje nix... más o menos lo entiendo, aunque todavía hay muchas cosas que se me escapan. Voy a pasar a la siguiente parte del tutorial, para trabajar con ejemplos reales: https://nix.dev/tutorials/packaging-existing-software
 
+## Creando paquetes
+
+
+
 # TODO
 
 * https://blog.adrianistan.eu/primeros-pasos-nix-linux-funcional/
