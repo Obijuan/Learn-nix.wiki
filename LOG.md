@@ -1056,7 +1056,7 @@ Hello, world!
 obijuan@JANEL:~/Develop/Learn-nix/wiki/05-hello$ 
 ```
 
-# Paquete hello en la shell
+## Paquete hello en la shell
 
 Ahora queremos tener un entorno en la shell, donde esté accesible el ejecutable `hello` anterior. Creamos el archivo `shell.nix` como el siguiente. El fichero `hello.nix` es el mismo!!
 
@@ -1240,6 +1240,43 @@ Lo ejecutamos para probarlo:
 
 Esta es al segunda vez que se ejecuta. En la primera aparecen todas las compilaciones necesarias
 
+## hello nativo en la shell
+
+Este es otro ejemplo hola mundo muy sencillo donde se genera el script hello que imprime el mensaje "Hola mundo!", pero implementado en la shell
+
+* **Fichero**: hello.nix
+
+```nix
+let
+  pkgs = import <nixpkgs> { };
+in
+pkgs.callPackage ./hello.nix { }
+```
+
+* **Fichero**: default.nix
+
+```nix
+let
+  pkgs = import <nixpkgs> { };
+in
+pkgs.callPackage ./hello.nix { }
+```
+
+Lo construimos: `nix-build`
+
+```bash
+obijuan@JANEL:~/Develop/Learn-nix/wiki/09-bash-script$ nix-build 
+/nix/store/mlw9g7p5dnfh8446iglbp11qzv54357n-hello
+obijuan@JANEL:~/Develop/Learn-nix/wiki/09-bash-script$ ls
+default.nix  hello.nix  result
+obijuan@JANEL:~/Develop/Learn-nix/wiki/09-bash-script$ ./result/bin/hello 
+Hello, world!
+obijuan@JANEL:~/Develop/Learn-nix/wiki/09-bash-script$ cat ./result/bin/hello 
+#!/nix/store/i27rhb3nr65rkrwz36bchkwmav6ggsmn-bash-5.3p9/bin/bash
+echo "Hello, world!"
+
+obijuan@JANEL:~/Develop/Learn-nix/wiki/09-bash-script$ 
+```
 
 # TODO
 
