@@ -1131,6 +1131,11 @@ Probando...
 [nix-shell:~/Develop/Learn-nix/wiki/07-hola-python]$ 
 ```
 
+## Ejemplo: paquete icat
+
+
+
+nix-prefetch-url --unpack https://github.com/atextor/icat/archive/826325a1daaba3a7c7c20609f046112f7cc8e37b.zip --type sha256
 
 
 
