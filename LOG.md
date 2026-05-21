@@ -1238,6 +1238,7 @@ Lo ejecutamos para probarlo:
 
 ![](https://github.com/Obijuan/Learn-nix/blob/main/wiki/images/2026-05-21_02-icat.png)  
 
+Esta es al segunda vez que se ejecuta. En la primera aparecen todas las compilaciones necesarias
 
 
 # TODO
