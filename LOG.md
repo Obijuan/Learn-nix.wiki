@@ -438,6 +438,18 @@ nix-repl> ./.
 nix-repl>
 ```
 
+Con `..` obtenemos la ruta al directorio anterior:
+
+```nix
+nix-repl> ../hola
+/home/obijuan/hola
+
+nix-repl> ../.
+/home/obijuan
+
+nix-repl>
+```
+
 
 
 # TODO
