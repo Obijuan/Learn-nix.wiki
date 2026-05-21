@@ -704,6 +704,24 @@ nix-repl> import
 nix-repl>
 ```
 
+Import es **una función** que toma un **path** como parámetro. Este path debe ser una función nix en el sistema real, que se abre, se evalúa y se devuelve su valor
+
+Por ejemplo, vamos a crear el archivo `test.nix` que contiene la expresión `1+2`. Lo importamos con `import`. El resultado que obtenemos es `3`:
+
+```nix
+obijuan@JANEL:~/test$ echo 1+2 > test.nix
+obijuan@JANEL:~/test$ nix repl 
+Nix 2.34.7
+Type :? for help.
+nix-repl> ./test.nix       
+/home/obijuan/test/test.nix
+
+nix-repl> import ./test.nix
+3
+
+nix-repl>
+```
+
 
 
 # TODO
