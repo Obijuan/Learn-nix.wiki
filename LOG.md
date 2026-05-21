@@ -190,6 +190,64 @@ nix-repl> 1+2
 
 nix-repl>
 ```
+Los valores pueden ser números o cadenas
+
+```bash
+nix-repl> 2
+2
+
+nix-repl> "hola"
+"hola"
+
+nix-repl>
+```
+
+En estos dos ejemplo se introducen dos expresiones compuestas únicamente por dos valores. Uno es un número y el otro es una cadena. La evaluación es trivial: se devuelve el propio valor
+
+Vamos ahora a agrupar valores. Tenemos las agrupaciones típicas: Listas o conjuntos de atributos. Ejemplo de listas:
+
+```bash 
+nix-repl> [1 2 3 "hola"]
+[
+  1
+  2
+  3
+  "hola"
+]
+
+nix-repl>
+```
+
+Por supuesto existe la lista vacía, y podemos anidar listas en listas
+
+```bash
+nix-repl> []
+[ ]
+
+nix-repl> [ [] [] 1 2 [1 2] ]
+[
+  [ ... ]
+  [ ... ]
+  1
+  2
+  [ ... ]
+]
+```
+
+La lista de atributos son **diccionarios**. Son un conjunto de **nombres** y **valores**. A cada nombre se le asigna un valor
+
+```bash
+nix-repl> {}
+{ }
+
+nix-repl> { a=1; b=2; }
+{
+  a = 1;
+  b = 2;
+}
+
+nix-repl>
+```
 
 
 
