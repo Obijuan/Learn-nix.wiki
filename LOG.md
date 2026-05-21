@@ -171,6 +171,29 @@ Al arrancar el entorno, automáticamente se ejecuta el comando, y vemos la vaca
 
 # Jueves, 21-Mayo-2026
 
+## Lenguaje nix
+
+El lenguaje nix es complicado, porque es funcional. A mí personalmente me cuesta mucho entenderlo... pero vamos poco a poco. Lo primero es disponer de un termina nix para ejecutar programas en lenguaje nix. Se llama `nix repl`
+
+```bash
+obijuan@JANEL:~/test$ nix repl
+Nix 2.34.7
+Type :? for help.
+nix-repl>
+```
+
+Se evalúan **expresiones** y se devuelve un **valor**
+
+```bash
+nix-repl> 1+2
+3
+
+nix-repl>
+```
+
+
+
+
 # TODO
 
 * https://blog.adrianistan.eu/primeros-pasos-nix-linux-funcional/
