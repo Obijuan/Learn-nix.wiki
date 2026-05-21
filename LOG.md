@@ -992,6 +992,116 @@ Con esto me hago una idea del lenguaje nix... más o menos lo entiendo, aunque t
 
 ## Creando paquetes
 
+En el tutorial proponen constuir primero el "hello world" de gnu. Lo he compilado primero a mano, y después con nix. Es sorprendentemente fácil! Primero creamos el script `hello.nix` que contiene la instrucciones para la construcción de este paquete
+
+* **Fichero**: hello.nix
+
+```nix
+# Paquete para construir el ejecutable hello de gnu
+
+#-- Funcion a la que se le pasa un objeto con dos atributos
+#-- stdenv y fetchzip. La llamada a esta funcion la realiza
+#-- pkgs.callPackage
+{
+  stdenv,
+  fetchzip,
+}:
+
+#-- Construir el paquete hello
+stdenv.mkDerivation {
+  pname = "hello";
+  version = "2.12.1";
+
+  #-- Las fuentes se bajan de la url indicada
+  #-- Se incluye el hash para verificar que es el paquete correcto
+  src = fetchzip {
+    url = "https://ftp.gnu.org/gnu/hello/hello-2.12.1.tar.gz";
+    sha256 = "sha256-1kJjhtlsAkpNB7f6tZEs+dbKd8z7KoNHyDHEJ0tmhnc=";
+  };
+}
+```
+
+Se trata de una función que devuelve una **derivación**. En los parámetros de la derivación se indica cómo construir. En este caso se usa la función `fetchzip` que se baja un fichero .zip, lo descomprime y lo construye!
+
+Esta función la llamamos desde el script `default.nix`:
+
+```nix
+#-- Fichero que se evalua al ejecutar nix-build
+let
+  pkgs = import <nixpkgs> {};
+in
+#-- Devuelve un objeto con el atributo hello
+#-- Este atributo se usa para construir el paquete hello
+#-- Las instrucciones de construccion estan en el fichero hello.nix
+{
+  hello = pkgs.callPackage ./hello.nix { };
+}
+```
+
+Devuelve un objeto que tiene un único atributo: hello, que se genera llamando a la función definida en hello.nix, que construye el paquete
+
+Lo construimos con este comando: `nix-build -A hello`. El parámetro -A indica **atributo**
+
+El resultado es que aparece el link `result`. Ahí se ha instalado el paquete. El ejecutable es, por tanto, `result/bin/hello`
+
+```nix
+obijuan@JANEL:~/Develop/Learn-nix/wiki/05-hello$ ls
+default.nix  hello.nix
+obijuan@JANEL:~/Develop/Learn-nix/wiki/05-hello$ nix-build -A hello
+/nix/store/f067qcs936r8bk2p06z74sffjqzk0lpy-hello-2.12.1
+obijuan@JANEL:~/Develop/Learn-nix/wiki/05-hello$ ls
+default.nix  hello.nix  result
+obijuan@JANEL:~/Develop/Learn-nix/wiki/05-hello$ ./result/bin/hello 
+Hello, world!
+obijuan@JANEL:~/Develop/Learn-nix/wiki/05-hello$ 
+```
+
+# Paquete hello en la shell
+
+Ahora queremos tener un entorno en la shell, donde esté accesible el ejecutable `hello` anterior. Creamos el archivo `shell.nix` como el siguiente. El fichero `hello.nix` es el mismo!!
+
+```nix
+let
+    pkgs = import <nixpkgs> {};
+
+    #-- Construir el paquete hello
+    hello = pkgs.callPackage ./hello.nix { };
+in
+    #-- Abrir una shell
+    pkgs.mkShellNoCC {
+
+        #-- Paquetes a utilizar dentro de la shell
+        packages = [ pkgs.cowsay hello ];
+
+        #-- Comandos a ejecutar al arrancar la shell
+        shellHook = ''
+            cowsay hola...
+            hello
+        '';
+    }
+```
+
+Al ejecutarlo esto es lo que obtenemos:
+
+```bash
+obijuan@JANEL:~/Develop/Learn-nix/wiki/06-hello-shell$ nix-shell 
+ _________
+< hola... >
+ ---------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||
+Hello, world!
+
+[nix-shell:~/Develop/Learn-nix/wiki/06-hello-shell]$ which hello
+/nix/store/f067qcs936r8bk2p06z74sffjqzk0lpy-hello-2.12.1/bin/hello
+
+[nix-shell:~/Develop/Learn-nix/wiki/06-hello-shell]$
+```
+
+El paquete hello está accesible desde la shell porque está metido en el path. Físicamente se encuentra en el fichero correspondiente en `nix/store`, dentro de `bin`
 
 
 # TODO
