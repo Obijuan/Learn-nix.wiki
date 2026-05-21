@@ -366,6 +366,18 @@ in
 
 Al evaluar `{inherit x y}` se crea un nuevo diccionario con los atributos x, y, que valen lo mismo que las variables x,y: `{x=1, y=2}`
 
+## Interpolación de cadenas
+
+Podemos crear nuevas cadenas a partir de otras
+
+```nix
+let 
+  name="obijuan";
+in
+  "Hola ${name}"
+```
+
+Esto devuelve el valor `"Hola obijuan"`
 
 # TODO
 
